@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro próximo momento mágico</title>
+  <style>
+    :root {
+      --bg1: #fff0f5;
+      --bg2: #f3e8ff;
+      --card: #ffffff;
+      --rose: #e11d48;
+      --pink: #f472b6;
+      --text: #374151;
+      --muted: #6b7280;
+      --border: #fbcfe8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background: linear-gradient(150deg, var(--bg1), var(--bg2));
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(225, 29, 72, 0.08);
+    }
+    .hidden { display: none; }
+    .progress {
+      height: 8px;
+      background: #fce7f3;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress > div {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--pink), var(--rose));
+      transition: width 0.2s ease;
+    }
+    .emoji { font-size: 42px; line-height: 1.1; margin-bottom: 10px; }
+    h1, h2 { margin: 0 0 10px; color: var(--rose); font-weight: 700; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 20px; }
+    p { margin: 0 0 16px; line-height: 1.5; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .row { display: flex; gap: 10px; }
+    button, .btn-link {
+      appearance: none;
+      border: 0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    button:active, .btn-link:active { transform: scale(0.98); }
+    .btn-primary {
+      width: 100%;
+      color: #fff;
+      background: linear-gradient(90deg, var(--pink), var(--rose));
+    }
+    .btn-option {
+      width: 100%;
+      color: var(--text);
+      background: #fff7fa;
+      border: 1.5px solid #f9a8d4;
+      font-weight: 600;
+    }
+    .btn-soft {
+      background: #fce7f3;
+      color: var(--rose);
+      flex: 1;
+    }
+    .btn-wa {
+      width: 100%;
+      background: #16a34a;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .link-btn {
+      background: transparent;
+      color: var(--rose);
+      font-size: 13px;
+      padding: 8px;
+      text-decoration: underline;
+    }
+    input[type="date"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1.5px solid #f472b6;
+      background: #fff7fa;
+      color: var(--text);
+      font-size: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .summary {
+      text-align: left;
+      background: #fff7fa;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .summary div { margin: 4px 0; }
+    .surprise {
+      background: #ffe4e6;
+      border: 1px solid #fda4af;
+      color: #be123c;
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .toast {
+      font-size: 13px;
+      color: #15803d;
+      min-height: 18px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div id="progressWrap" class="progress hidden">
+      <div id="progressBar"></div>
+    </div>
+
+    <section id="step-0">
+      <div class="emoji">✨💖</div>
+      <h1>Para vos</h1>
+      <p>“El conocerte es lo más lindo que me pasó para cerrar el año. Quiero que me guíes a nuestro próximo momento mágico.”</p>
+      <button class="btn-primary" type="button" onclick="goToStep(1)">Empezar nuestra cita 💌</button>
+    </section>
+
+    <section id="step-1" class="hidden">
+      <div class="emoji">📅</div>
+      <h2>¿Qué día nos vemos?</h2>
+      <p class="muted">Elegí el día en el calendario</p>
+      <input type="date" id="dateInput" />
+      <div class="row">
+        <button class="btn-soft" type="button" onclick="goToStep(0)">Atrás</button>
+        <button class="btn-primary" type="button" style="flex:2" onclick="saveDateAndNext()">Siguiente →</button>
+      </div>
+    </section>
+
+    <section id="step-2" class="hidden">
+      <div class="emoji">🌙</div>
+      <h2>¿Qué plan te da más ganas?</h2>
+      <div class="stack">
+        <button class="btn-option" type="button" onclick="pick('plan','Cena romántica y rica',3)">🍷 Cena romántica y rica</button>
+        <button class="btn-option" type="button" onclick="pick('plan','Paseo tranqui + café o helado',3)">☕ Paseo tranqui + café o helado</button>
+        <button class="btn-option" type="button" onclick="pick('plan','Peli, manta y algo rico',3)">🎬 Peli, manta y algo rico</button>
+        <button class="btn-option" type="button" onclick="pick('plan','Algo al aire libre al atardecer',3)">🌅 Algo al aire libre al atardecer</button>
+      </div>
+      <button class="link-btn" type="button" onclick="goToStep(1)">← Volver</button>
+    </section>
+
+    <section id="step-3" class="hidden">
+      <div class="emoji">🍽️</div>
+      <h2>¿Qué se te antoja comer?</h2>
+      <div class="stack">
+        <button class="btn-option" type="button" onclick="pick('comida','Pastas / Pizza',4)">🍕 Pastas / Pizza</button>
+        <button class="btn-option" type="button" onclick="pick('comida','Sushi',4)">🍣 Sushi</button>
+        <button class="btn-option" type="button" onclick="pick('comida','Hamburguesas / Picada',4)">🍔 Hamburguesas / Picada</button>
+        <button class="btn-option" type="button" onclick="pick('comida','Algo dulce / Postre',4)">🍰 Algo dulce / Postre</button>
+      </div>
+      <button class="link-btn" type="button" onclick="goToStep(2)">← Volver</button>
+    </section>
+
+    <section id="step-4" class="hidden">
+      <div class="emoji">⏰</div>
+      <h2>¿En qué momento te queda mejor?</h2>
+      <div class="stack">
+        <button class="btn-option" type="button" onclick="pick('horario','Por la tarde',5)">🌤️ Por la tarde</button>
+        <button class="btn-option" type="button" onclick="pick('horario','Al atardecer',5)">🌇 Al atardecer</button>
+        <button class="btn-option" type="button" onclick="pick('horario','Por la noche',5)">🌃 Por la noche</button>
+      </div>
+      <button class="link-btn" type="button" onclick="goToStep(3)">← Volver</button>
+    </section>
+
+    <section id="step-5" class="hidden">
+      <div class="emoji">🎁💖</div>
+      <h2>¡Listo, ya tengo todo!</h2>
+      <div id="summary" class="summary"></div>
+      <div class="surprise">✨ Y no te olvides… lo más importante es la sorpresa al final 🤫💝</div>
+      <a id="waLink" class="btn-link btn-wa" href="#" target="_blank" rel="noopener noreferrer">Enviarme tus respuestas por WhatsApp 📲</a>
+      <button class="btn-soft" style="width:100%;margin-bottom:6px" type="button" onclick="copyMsg()">Copiar resumen 📋</button>
+      <div id="toast" class="toast"></div>
+      <button class="link-btn" type="button" onclick="goToStep(0)">Volver a empezar</button>
+    </section>
+  </main>
+
+  <script>
+    const PHONE = "5492966786168";
+    const answers = { fecha: "", plan: "", comida: "", horario: "" };
+    const dateInput = document.getElementById("dateInput");
+    const now = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    const isoToday = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    dateInput.min = isoToday;
+    dateInput.value = isoToday;
+
+    const steps = Array.from({ length: 6 }, (_, i) => document.getElementById(`step-${i}`));
+    const progressWrap = document.getElementById("progressWrap");
+    const progressBar = document.getElementById("progressBar");
+
+    function goToStep(n) {
+      steps.forEach((el, idx) => el.classList.toggle("hidden", idx !== n));
+      if (n >= 1 && n <= 4) {
+        progressWrap.classList.remove("hidden");
+        progressBar.style.width = `${(n / 4) * 100}%`;
+      } else {
+        progressWrap.classList.add("hidden");
+      }
+      if (n === 5) renderFinal();
+    }
+
+    function saveDateAndNext() {
+      if (!dateInput.value) return;
+      const [y, m, d] = dateInput.value.split("-");
+      answers.fecha = `${d}/${m}/${y}`;
+      goToStep(2);
+    }
+
+    function pick(key, value, next) {
+      answers[key] = value;
+      goToStep(next);
+    }
+
+    function buildMsg() {
+      return [
+        "¡Hola! Ya elegí nuestro próximo momento mágico ✨💖",
+        "",
+        `📅 Fecha: ${answers.fecha}`,
+        `🌙 Plan: ${answers.plan}`,
+        `🍽️ Comida: ${answers.comida}`,
+        `⏰ Horario: ${answers.horario}`,
+        "",
+        "Y ya sé que lo más importante es la sorpresa al final 🤫🎁"
+      ].join("\n");
+    }
+
+    function renderFinal() {
+      document.getElementById("summary").innerHTML =
+        `<div><b>📅 Fecha:</b> ${answers.fecha}</div>` +
+        `<div><b>🌙 Plan:</b> ${answers.plan}</div>` +
+        `<div><b>🍽️ Comida:</b> ${answers.comida}</div>` +
+        `<div><b>⏰ Horario:</b> ${answers.horario}</div>`;
+      document.getElementById("waLink").href =
+        `https://wa.me/${PHONE}?text=${encodeURIComponent(buildMsg())}`;
+      document.getElementById("toast").textContent = "";
+    }
+
+    function copyMsg() {
+      const text = buildMsg();
+      const toast = document.getElementById("toast");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => { toast.textContent = "Resumen copiado."; })
+          .catch(() => fallbackCopy(text, toast));
+      } else {
+        fallbackCopy(text, toast);
+      }
+    }
+
+    function fallbackCopy(text, toast) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast.textContent = "Resumen copiado.";
+    }
+  </script>
+</body>
+</html>
